@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusFlow · 番茄专注</title>
+<meta name="description" content="FocusFlow 是一款零依赖的番茄专注计时器：专注、休息、任务、统计一次到位，数据只保存在你的浏览器本地。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🍅</span>
+    <div>
+      <h1>FocusFlow</h1>
+      <p class="subtitle">番茄专注 · 让每一分钟都算数</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="themeBtn" class="ghost-btn" type="button" title="切换深色 / 浅色">🌙 深色</button>
+    <button id="soundBtn" class="ghost-btn" type="button" title="提示音开关">🔔 提示音开</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="card timer-card">
+    <div class="mode-tabs" role="tablist" aria-label="计时模式">
+      <button class="mode-tab active" data-mode="focus" type="button">专注</button>
+      <button class="mode-tab" data-mode="shortBreak" type="button">短休息</button>
+      <button class="mode-tab" data-mode="longBreak" type="button">长休息</button>
+    </div>
+
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="ring-bg" cx="100" cy="100" r="88"></circle>
+        <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="88"></circle>
+      </svg>
+      <div class="time-readout">
+        <div id="timeText" class="time-text">25:00</div>
+        <div id="roundText" class="round-text">第 1 个番茄 · 专注模式</div>
+      </div>
+    </div>
+
+    <p id="currentTaskLabel" class="current-task">当前任务：未选择任务</p>
+
+    <div class="controls">
+      <button id="startBtn" class="primary-btn" type="button">开始专注</button>
+      <button id="resetBtn" class="ghost-btn" type="button">重置</button>
+      <button id="skipBtn" class="ghost-btn" type="button">跳过</button>
+    </div>
+
+    <details class="settings">
+      <summary>时长设置</summary>
+      <div class="settings-grid">
+        <label>专注（分钟）
+          <input id="focusLen" type="number" min="1" max="120" value="25">
+        </label>
+        <label>短休息（分钟）
+          <input id="shortLen" type="number" min="1" max="30" value="5">
+        </label>
+        <label>长休息（分钟）
+          <input id="longLen" type="number" min="1" max="60" value="15">
+        </label>
+        <label>几个番茄后长休息
+          <input id="cycleLen" type="number" min="2" max="8" value="4">
+        </label>
+      </div>
+      <p class="hint">修改时长后会在下一次计时生效，当前正在跑的计时不受影响。</p>
+    </details>
+  </section>
+
+  <section class="card task-card">
+    <h2>今日任务</h2>
+    <form id="taskForm" class="task-form">
+      <input id="taskInput" type="text" placeholder="输入任务，按回车添加…" maxlength="80" autocomplete="off">
+      <button class="primary-btn small" type="submit">添加</button>
+    </form>
+    <ul id="taskList" class="task-list"></ul>
+    <p class="hint">点任务名把它设为当前专注任务；完成一个番茄后会自动记到该任务上。</p>
+
+    <h2 class="stats-title">今日统计</h2>
+    <div class="stats">
+      <div class="stat"><span id="statPomodoros" class="stat-num">0</span><span class="stat-label">完成番茄</span></div>
+      <div class="stat"><span id="statMinutes" class="stat-num">0</span><span class="stat-label">专注分钟</span></div>
+      <div class="stat"><span id="statTasks" class="stat-num">0</span><span class="stat-label">完成任务</span></div>
+      <div class="stat"><span id="statStreak" class="stat-num">0</span><span class="stat-label">连续专注天数</span></div>
+    </div>
+    <button id="clearDoneBtn" class="ghost-btn small" type="button">清除已完成任务</button>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>FocusFlow · 纯前端实现，无需注册，所有数据只保存在你的浏览器本地（localStorage）。</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
